@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assign Offers to Churn Customers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* Video background container */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1; /* Keeps it behind all content */
+    }
+
+    .video-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Ensures video covers entire background */
+    }
+
+    body {
+      background: rgba(255, 255, 255, 0.9); /* Slight overlay for readability */
+      font-family: 'Amazon Ember', Arial, sans-serif;
+    }
+
+    /* Sidebar - DO NOT CHANGE COLOR */
+    .sidebar {
+      background: #1e3a8a;
+      min-height: 100vh;
+      color: #fff;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      padding: 1.5rem 1rem;
+      z-index: 10; /* Ensure sidebar stays above video */
+    }
+
+    .sidebar h4 {
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-link {
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #3b82f6;
+      transform: translateX(3px);
+    }
+
+    .nav-link i {
+      margin-right: 8px;
+    }
+
+    /* Main container */
+    .container {
+      margin-left: 240px;
+      padding: 2rem;
+      max-width: 1200px;
+      z-index: 5;
+      position: relative;
+    }
+
+    /* Headings with white text */
+    h2, .white-heading {
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #fff; /* White text */
+    }
+
+    /* Assignment Card */
+    #assignmentForm {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #111;
+    }
+
+    .btn-custom {
+      background: #ff9900;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      background: #e68a00;
+      transform: scale(1.03);
+    }
+
+    /* Table Styling */
+    .table {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+      background-color: #232f3e;
+      color: #fff;
+    }
+
+    .table tbody tr:hover {
+      background-color: #fafafa;
+      transition: background 0.3s ease;
+    }
+
+    .badge.bg-danger {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.6rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+      }
+      .container {
+        margin-left: 0;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <div class="video-background">
+    <video autoplay muted loop>
+      <source src="{{ url_for('static', filename='videos/b34.mp4') }}" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4>Admin Panel</h4>
+    <nav class="nav flex-column">
+      <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </a>
+      <a href="{{ url_for('view_users') }}" class="nav-link">
+        <i class="bi bi-people"></i> Customers
+      </a>
+      <a href="{{ url_for('predict_churn') }}" class="nav-link">
+        <i class="bi bi-graph-up"></i> Churn Prediction
+      </a>
+      <a href="{{ url_for('add_offer') }}" class="nav-link active">
+        <i class="bi bi-gift"></i> Assign Offer
+      </a>
+      <a href="{{ url_for('view_offers') }}" class="nav-link">
+        <i class="bi bi-card-list"></i> Offers
+      </a>
+      <!-- ✅ Added Feedback Item -->
+      <a href="{{ url_for('view_feedback') }}" class="nav-link">
+        <i class="bi bi-chat-left-text"></i> Feedback
+      </a>
+      <a href="{{ url_for('admin_settings') }}" class="nav-link">
+        <i class="bi bi-gear"></i> Settings
+      </a>
+      <a href="{{ url_for('admin_logout') }}" class="nav-link text-danger mt-2">
+        <i class="bi bi-box-arrow-left"></i> Logout
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h2>Assign Offers to Churn Customers</h2>
+
+    <!-- Assignment Form -->
+    <form method="POST" class="row g-3" id="assignmentForm">
+      <div class="col-md-6">
+        <label for="customer_id" class="form-label">Select Churn Customer</label>
+        <select name="customer_id" class="form-select form-select-sm" required>
+          {% for user in churn_users %}
+            <option value="{{ user.customer_id }}">{{ user.customer_id }} - {{ user.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="offer_id" class="form-label">Select Offer</label>
+        <select name="offer_id" class="form-select form-select-sm" required>
+          {% for offer in offers %}
+            <option value="{{ offer.id }}">{{ offer.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12 mt-3">
+        <button type="submit" class="btn btn-custom w-100">Assign & Send Email</button>
+      </div>
+    </form>
+
+    <!-- Churn Customers Table -->
+    <h4 class="mb-3 white-heading">Churn Customers Table</h4>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Visits</th>
+            <th>Spend</th>
+            <th>Churn</th>
+            <th>Assigned Offer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in churn_users %}
+          <tr>
+            <td>{{ user.customer_id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.visits }}</td>
+            <td>{{ user.spend }}</td>
+            <td><span class="badge bg-danger">Yes</span></td>
+            <td>
+              {% if user.offer_id %}
+                {% for offer in offers %}
+                  {% if offer.id == user.offer_id %}
+                    {{ offer.title }}
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                <span class="text-muted">None</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

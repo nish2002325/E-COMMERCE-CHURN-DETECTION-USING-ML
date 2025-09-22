@@ -1,0 +1,25 @@
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.238:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [04/Aug/2025 13:46:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:46:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [04/Aug/2025 13:46:58] "GET /customer_login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:46:59] "[32mPOST /customer_login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [04/Aug/2025 13:46:59] "GET /customer_dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:47:00] "[35m[1mGET /offers_management HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:47:03] "[35m[1mGET /customer_settings HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:47:07] "[35m[1mGET /offers_management HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:47:09] "[32mGET /customer_logout HTTP/1.1[0m" 302 -
+127.0.0.1 - - [04/Aug/2025 13:47:09] "GET /customer_login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:49:57] "GET /admin_login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:50:00] "[32mPOST /admin_login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [04/Aug/2025 13:50:00] "[35m[1mGET /admin_dashboard HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:50:02] "[35m[1mGET /admin_dashboard HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:51:36] "GET /admin_login HTTP/1.1" 200 -
+127.0.0.1 - - [04/Aug/2025 13:51:40] "[32mPOST /admin_login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [04/Aug/2025 13:51:40] "[35m[1mGET /admin_dashboard HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:51:50] "[32mPOST /admin_login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [04/Aug/2025 13:51:50] "[35m[1mGET /admin_dashboard HTTP/1.1[0m" 500 -
+127.0.0.1 - - [04/Aug/2025 13:51:53] "GET /admin_login HTTP/1.1" 200 -

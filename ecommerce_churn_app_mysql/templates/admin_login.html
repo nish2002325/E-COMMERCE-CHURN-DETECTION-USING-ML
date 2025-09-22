@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Login - ChurnAI</title>
+
+<!-- Bootstrap 5 & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+<!-- Google Fonts for a sleek look -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- Animate.css for subtle animations -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+  :root {
+    --primary-color: #ff6f61;
+    --sidebar-bg: #232f3e;
+    --sidebar-hover: #37475a;
+    --header-bg: rgba(35, 47, 62, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --text-color: #000;
+  }
+  [data-theme="dark"] {
+    --sidebar-bg: #1a1a1a;
+    --sidebar-hover: #333;
+    --header-bg: rgba(0, 0, 0, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --text-color: #fff;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f2f5;
+    overflow-x: hidden;
+  }
+
+  /* Split-screen layout */
+  .split-screen {
+    display: flex;
+    height: 100vh;
+    flex-direction: row;
+  }
+
+  /* Left panel: background image with overlay */
+  .left {
+    flex: 1;
+    background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  /* Overlay to darken the left panel for text readability */
+  .left::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .left-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    text-align: center;
+    max-width: 80%;
+  }
+
+  .left h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .left p {
+    font-size: 1.2rem;
+  }
+
+  /* Right panel with video background for login */
+  .right {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+    animation: slideInRight 1s ease;
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* Video background styling */
+  .video-background {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  /* Overlay for contrast */
+  .video-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  /* Login box styling */
+  .login-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  .login-box:hover {
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+  }
+
+  .login-box h2 {
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #222;
+  }
+
+  /* Form controls styling */
+  .form-control {
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1rem;
+  }
+
+  /* Custom button style */
+  .btn-primary-custom {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  .btn-primary-custom:hover {
+    background-color: #e65b50;
+    transform: translateY(-2px);
+  }
+
+  /* Flash message style */
+  .flash {
+    color: red;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    height: 1.2em;
+    text-align: center;
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 768px){
+    .split-screen {
+      flex-direction: column;
+    }
+    .left, .right {
+      flex: none;
+      height: 50%;
+    }
+    .left h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Split Screen Layout -->
+<div class="split-screen">
+  <!-- Left Panel: Welcome & Image -->
+  <div class="left d-none d-md-flex">
+    <div class="left-content">
+      <h1>Welcome Admin</h1>
+      <p>Manage your customers and monitor churn insights seamlessly.</p>
+    </div>
+  </div>
+  
+  <!-- Right Panel: Video Background + Login Form -->
+  <div class="right">
+    <!-- Video background -->
+    <video autoplay muted loop playsinline class="video-background">
+      <source src="{{ url_for('static', filename='videos/bg1.mp4') }}" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <!-- Overlay to darken video -->
+    <div class="video-overlay"></div>
+    <!-- Login form container -->
+    <div class="d-flex justify-content-center align-items-center w-100 h-100 position-relative">
+      <div class="login-box bg-white p-4 rounded shadow animate__animated animate__fadeIn">
+        <h2 class="mb-4 text-center">Admin Login</h2>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('admin_login') }}">
+          <div class="mb-3">
+            <input type="text" class="form-control" name="admin_username" placeholder="Username" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" class="form-control" name="admin_password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn btn-primary-custom w-100 mt-3">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Theme toggle if needed
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Customer - Churn Prediction System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(to right, #eef2f3, #8e9eab);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .sidebar {
+      background: linear-gradient(135deg, #312e81 0%, #6366f1 100%);
+      min-height: 100vh;
+      color: #fff;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 250px;
+      padding: 3rem 1rem;
+    }
+
+    .sidebar .nav-link {
+      color: #fff;
+      transition: background 0.2s;
+    }
+
+    .sidebar .nav-link.active,
+    .sidebar .nav-link:hover {
+      background: #6366f1;
+      color: #fff;
+    }
+
+    .container {
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4 class="mb-4 text-center">Admin Panel</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item mb-2">
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="{{ url_for('view_users') }}" class="nav-link">
+          <i class="bi bi-people"></i> Customers
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="{{ url_for('predict_churn') }}" class="nav-link">
+          <i class="bi bi-graph-up"></i> Churn Prediction
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="{{ url_for('add_offer') }}" class="nav-link">
+          <i class="bi bi-gift"></i> Assign Offer
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a href="{{ url_for('admin_settings') }}" class="nav-link">
+          <i class="bi bi-gear"></i> Settings
+        </a>
+      </li>
+      <li class="nav-item mt-3">
+        <a href="{{ url_for('admin_logout') }}" class="nav-link text-danger">
+          <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mt-5" style="margin-left: 250px;">
+    <h3 class="mb-4">Edit Customer Details</h3>
+    <form method="POST">
+      <!-- Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Name:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          name="name"
+          value="{{ user.name }}"
+          required
+        />
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          value="{{ user.email }}"
+          required
+        />
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="password"
+          name="password"
+          value="{{ user.password }}"
+          required
+        />
+      </div>
+
+      <!-- Age -->
+      <div class="mb-3">
+        <label for="age" class="form-label">Age:</label>
+        <input
+          type="number"
+          class="form-control"
+          id="age"
+          name="age"
+          value="{{ user.age }}"
+        />
+      </div>
+
+      <!-- Number of Visits -->
+      <div class="mb-3">
+        <label for="visits" class="form-label">Number of Visits:</label>
+        <input
+          type="number"
+          class="form-control"
+          id="visits"
+          name="visits"
+          value="{{ user.visits }}"
+        />
+      </div>
+
+      <!-- Total Spend -->
+      <div class="mb-3">
+        <label for="spend" class="form-label">Total Spend ($):</label>
+        <input
+          type="number"
+          step="0.01"
+          class="form-control"
+          id="spend"
+          name="spend"
+          value="{{ user.spend }}"
+        />
+      </div>
+
+      <!-- Submit Buttons -->
+      <button type="submit" class="btn btn-primary">Update</button>
+      <a href="{{ url_for('view_users') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

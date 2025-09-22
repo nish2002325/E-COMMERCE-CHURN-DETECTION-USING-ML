@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offers Management</title>
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    :root {
+      --sidebar-bg: #6366f1; /* Solid Purple */
+      --sidebar-hover: #4f46e5; /* Darker shade for hover */
+      --accent-bg: rgba(255, 255, 255, 0.15);
+      --header-bg: rgba(99, 102, 241, 0.9);
+      --text-color: #fff;
+    }
+
+    [data-theme="dark"] {
+      --sidebar-bg: #1a1a1a;
+      --sidebar-hover: #333;
+      --accent-bg: rgba(255, 255, 255, 0.08);
+      --header-bg: rgba(40, 40, 40, 0.8);
+      --text-color: #fff;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.65);
+    }
+
+    .sidebar {
+      background-color: var(--sidebar-bg);
+      color: white;
+      padding: 20px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      z-index: 2;
+    }
+
+    .sidebar .nav-link {
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: var(--sidebar-hover);
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 40px 30px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-card {
+      background: var(--accent-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 800px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .glass-card .card-header {
+      background-color: var(--header-bg);
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .glass-card .card-body {
+      padding: 30px;
+      color: white;
+    }
+
+    .details-list .list-group-item {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      font-weight: 500;
+      color: white;
+    }
+
+    .text-success {
+      color: #90ee90 !important;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+
+    /* Mobile Styles */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 3;
+      background: var(--sidebar-bg);
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .sidebar.active {
+        display: block;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="/static/videos/ba.mp4" type="video/mp4">
+  </video>
+
+  <!-- Sidebar Toggle (Mobile) -->
+  <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('active')">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4 class="mb-4 text-center">Customer Panel</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a href="{{ url_for('customer_dashboard') }}" class="nav-link">
+          <i class="bi bi-speedometer2 me-2"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('offers_management') }}" class="nav-link active">
+          <i class="bi bi-gift me-2"></i> Offers Management
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('customer_settings') }}" class="nav-link">
+          <i class="bi bi-gear me-2"></i> Settings
+        </a>
+      </li>
+      <li class="nav-item mt-3">
+        <a href="{{ url_for('customer_logout') }}" class="nav-link text-danger">
+          <i class="bi bi-box-arrow-left me-2"></i> Logout
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card glass-card animate__animated animate__fadeInUp">
+      <div class="card-header">
+        🎁 Offers Management
+        <button class="btn btn-sm btn-outline-light" onclick="toggleTheme()">
+          <i class="bi bi-brightness-high-fill"></i>
+        </button>
+      </div>
+      <div class="card-body">
+        {% if offer %}
+          <h5 class="text-success fw-bold mb-3">Assigned Offer</h5>
+          <ul class="list-group details-list">
+            <li class="list-group-item"><strong>Offer ID:</strong> {{ offer.id }}</li>
+            <li class="list-group-item"><strong>Title:</strong> {{ offer.title }}</li>
+            <li class="list-group-item"><strong>Description:</strong> {{ offer.description }}</li>
+          </ul>
+        {% else %}
+          <p>No offers assigned to you yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container">
+    <div class="toast align-items-center text-white bg-primary border-0" id="offerToast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          🔔 Offer viewed successfully!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const toastEl = document.getElementById('offerToast');
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    });
+  </script>
+</body>
+</html>
